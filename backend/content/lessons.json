@@ -1,0 +1,18 @@
+[
+  {
+    "id": "directory-navigation",
+    "title": "두 디렉터리 사이 이동하기",
+    "instructions": "현재 위치는 /home/learner/dir1입니다. pwd로 위치를 확인하고 ls ..로 이웃 디렉터리를 찾아 dir2로 이동하세요. 절대 경로는 /에서 시작하고 상대 경로는 현재 위치에서 시작합니다.",
+    "source": "CentOS10.x_Unit05_디렉토리_파일관리_2026_0128.hwpx · CentOS Stream 10 · 11월 7일 일곱 번째 녹화 13:13, 25:43",
+    "home": "/home/learner",
+    "start": "/home/learner/dir1",
+    "target": "/home/learner/dir2",
+    "directories": [
+      "/",
+      "/home",
+      "/home/learner",
+      "/home/learner/dir1",
+      "/home/learner/dir2"
+    ]
+  }
+]
