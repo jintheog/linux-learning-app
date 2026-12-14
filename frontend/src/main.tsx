@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { openLesson, run, reset } from './features/practice/api';
 import { commands, hint } from './features/practice/messages.ko';
+import { DirectoryReading } from './features/practice/DirectoryReading';
 import './style.css';
 
 type Session = Awaited<ReturnType<typeof openLesson>>;
@@ -10,6 +11,7 @@ const short = (path: string) => path.replace(/^\/home\/learner(?=\/|$)/, '~');
 
 function App() {
   const [session, setSession] = useState<Session>();
+  const [practice, setPractice] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [command, setCommand] = useState('');
@@ -60,10 +62,12 @@ function App() {
   return <>
     <header><span className="logo" aria-hidden="true">›_</span><strong>리눅스 실습실</strong><span className="distribution">CentOS Stream 10</span></header>
     <main>
-      <div className="context">{session?.course ?? '리눅스 기초'} <span>/</span> 디렉터리 실습</div>
+      <div className="context">{session?.course ?? '리눅스 기초'} <span>/</span> 디렉터리 이동</div>
       {error && <div className="error" role="alert">{error} <button onClick={() => { setSession(undefined); setLines([]); reload(n => n + 1); }}>다시 불러오기</button></div>}
       {!session ? !error && <p role="status">수업을 불러오는 중…</p> : <>
-        <div className="title"><h1>{session.lesson.title}</h1><span className={completed ? 'status done' : 'status'} role="status">{completed ? '✓ 완료 기록 저장됨' : '● 실습 중'}</span></div>
+        <div className="title"><h1>{session.lesson.title}</h1><span className={completed ? 'status done' : 'status'} role="status">{completed ? '✓ 완료 기록 저장됨' : practice ? '실습' : '개념 학습'}</span></div>
+        <nav className="steps" aria-label="학습 단계"><button aria-current={!practice ? 'step' : undefined} onClick={() => setPractice(false)}>1. 개념 읽기</button><button aria-current={practice ? 'step' : undefined} onClick={() => setPractice(true)}>2. 명령어 실습</button></nav>
+        {!practice ? <DirectoryReading onPractice={() => setPractice(true)} /> : <>
         <p className="instructions">{session.lesson.instructions}</p>
         <div className="layout">
           <section className="terminal" aria-label="실습 터미널">
@@ -76,6 +80,7 @@ function App() {
           </section>
           <aside><h2>명령어 참고</h2>{commands.map(([name, description]) => <div className="reference" key={name}><code>{name}</code><p>{description}</p></div>)}</aside>
         </div>
+        </>}
         <details><summary>수업 자료와 출처</summary><p>{session.lesson.source}</p><a href="https://www.gnu.org/software/coreutils/manual/html_node/Directory-listing.html">GNU Coreutils · 디렉터리 목록</a></details>
       </>}
     </main>
