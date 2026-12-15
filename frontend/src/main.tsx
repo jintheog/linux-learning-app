@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { openLesson, run, reset } from './features/practice/api';
 import { commands, hint } from './features/practice/messages.ko';
 import { DirectoryReading } from './features/practice/DirectoryReading';
+import { lessonMedia } from './features/practice/LessonExamples';
+import { foundationLessons } from './features/practice/foundationLessons';
 import './style.css';
 
 type Session = Awaited<ReturnType<typeof openLesson>>;
@@ -11,6 +13,8 @@ const short = (path: string) => path.replace(/^\/home\/learner(?=\/|$)/, '~');
 
 function App() {
   const [session, setSession] = useState<Session>();
+  const [chapter, setChapter] = useState(0);
+  const reading = foundationLessons[chapter];
   const [practice, setPractice] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -62,9 +66,17 @@ function App() {
   return <>
     <header><span className="logo" aria-hidden="true">›_</span><strong>리눅스 실습실</strong><span className="distribution">CentOS Stream 10</span></header>
     <main>
-      <div className="context">{session?.course ?? '리눅스 기초'} <span>/</span> 디렉터리 이동</div>
+      <div className="context">{session?.course ?? '리눅스 기초'} <span>/</span> 리눅스 첫걸음</div>
       {error && <div className="error" role="alert">{error} <button onClick={() => { setSession(undefined); setLines([]); reload(n => n + 1); }}>다시 불러오기</button></div>}
-      {!session ? !error && <p role="status">수업을 불러오는 중…</p> : <>
+      <p><label>수업 선택 <select value={chapter} onChange={e => {setChapter(Number(e.target.value)); setPractice(false);}}>
+        {foundationLessons.map((item, i) => <option key={item.title} value={i}>{i + 1}. {item.title}</option>)}
+        <option value={foundationLessons.length}>7. 절대 경로와 상대 경로</option>
+      </select></label></p>
+      {reading ? <article className="reading" key={chapter}><h1>{reading.title}</h1>
+        {reading.sections.map(([title, body], index) => <section key={title}><h2>{title}</h2><p>{body}</p>{index === lessonMedia[chapter].after && lessonMedia[chapter].view}</section>)}
+        <h2>이해 확인</h2><p>{reading.question}</p><details><summary>답과 해설 보기</summary><p>{reading.answer}</p></details>
+        <details><summary>참고 자료</summary><p>{reading.source}</p></details><button onClick={() => {setChapter(chapter + 1); window.scrollTo(0, 0);}}>다음 수업 →</button>
+      </article> : !session ? !error && <p role="status">수업을 불러오는 중…</p> : <>
         <div className="title"><h1>{session.lesson.title}</h1><span className={completed ? 'status done' : 'status'} role="status">{completed ? '✓ 완료 기록 저장됨' : practice ? '실습' : '개념 학습'}</span></div>
         <nav className="steps" aria-label="학습 단계"><button aria-current={!practice ? 'step' : undefined} onClick={() => setPractice(false)}>1. 개념 읽기</button><button aria-current={practice ? 'step' : undefined} onClick={() => setPractice(true)}>2. 명령어 실습</button></nav>
         {!practice ? <DirectoryReading onPractice={() => setPractice(true)} /> : <>
