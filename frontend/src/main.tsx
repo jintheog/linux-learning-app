@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { openLesson, run, reset } from './features/practice/api';
 import { commands, hint } from './features/practice/messages.ko';
+import { VmPractice } from './features/practice/VmPractice';
 import { DirectoryReading } from './features/practice/DirectoryReading';
 import { lessonMedia } from './features/practice/LessonExamples';
 import { foundationLessons } from './features/practice/foundationLessons';
@@ -15,7 +16,7 @@ function App() {
   const [session, setSession] = useState<Session>();
   const [chapter, setChapter] = useState(0);
   const reading = foundationLessons[chapter];
-  const [practice, setPractice] = useState(false);
+  const [stage, setStage] = useState<'reading' | 'practice' | 'vm'>('reading');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [command, setCommand] = useState('');
@@ -68,18 +69,19 @@ function App() {
     <main>
       <div className="context">{session?.course ?? '리눅스 기초'} <span>/</span> 리눅스 첫걸음</div>
       {error && <div className="error" role="alert">{error} <button onClick={() => { setSession(undefined); setLines([]); reload(n => n + 1); }}>다시 불러오기</button></div>}
-      <p><label>수업 선택 <select value={chapter} onChange={e => {setChapter(Number(e.target.value)); setPractice(false);}}>
+      <p><label>수업 선택 <select value={chapter} onChange={e => {setChapter(Number(e.target.value)); setStage('reading');}}>
         {foundationLessons.map((item, i) => <option key={item.title} value={i}>{i + 1}. {item.title}</option>)}
         <option value={foundationLessons.length}>7. 절대 경로와 상대 경로</option>
       </select></label></p>
       {reading ? <article className="reading" key={chapter}><h1>{reading.title}</h1>
         {reading.sections.map(([title, body], index) => <section key={title}><h2>{title}</h2><p>{body}</p>{index === lessonMedia[chapter].after && lessonMedia[chapter].view}</section>)}
         <h2>이해 확인</h2><p>{reading.question}</p><details><summary>답과 해설 보기</summary><p>{reading.answer}</p></details>
+        <VmPractice chapter={chapter} />
         <details><summary>참고 자료</summary><p>{reading.source}</p></details><button onClick={() => {setChapter(chapter + 1); window.scrollTo(0, 0);}}>다음 수업 →</button>
       </article> : !session ? !error && <p role="status">수업을 불러오는 중…</p> : <>
-        <div className="title"><h1>{session.lesson.title}</h1><span className={completed ? 'status done' : 'status'} role="status">{completed ? '✓ 완료 기록 저장됨' : practice ? '실습' : '개념 학습'}</span></div>
-        <nav className="steps" aria-label="학습 단계"><button aria-current={!practice ? 'step' : undefined} onClick={() => setPractice(false)}>1. 개념 읽기</button><button aria-current={practice ? 'step' : undefined} onClick={() => setPractice(true)}>2. 명령어 실습</button></nav>
-        {!practice ? <DirectoryReading onPractice={() => setPractice(true)} /> : <>
+        <div className="title"><h1>{session.lesson.title}</h1><span className={completed ? 'status done' : 'status'} role="status">{completed ? '✓ 모의 실습 완료' : '학습 중'}</span></div>
+        <nav className="steps" aria-label="학습 단계"><button aria-current={stage === 'reading' ? 'step' : undefined} onClick={() => setStage('reading')}>1. 개념 읽기</button><button aria-current={stage === 'practice' ? 'step' : undefined} onClick={() => setStage('practice')}>2. 모의 터미널</button><button aria-current={stage === 'vm' ? 'step' : undefined} onClick={() => setStage('vm')}>3. 내 VM 실습</button></nav>
+        {stage === 'vm' ? <article className="reading"><VmPractice chapter={chapter} /></article> : stage === 'reading' ? <DirectoryReading onPractice={() => setStage('practice')} /> : <>
         <p className="instructions">{session.lesson.instructions}</p>
         <div className="layout">
           <section className="terminal" aria-label="실습 터미널">
@@ -92,6 +94,7 @@ function App() {
           </section>
           <aside><h2>명령어 참고</h2>{commands.map(([name, description]) => <div className="reference" key={name}><code>{name}</code><p>{description}</p></div>)}</aside>
         </div>
+        <p><button onClick={() => {setStage('vm'); window.scrollTo(0, 0);}}>내 VM에서 같은 과제 해보기 →</button></p>
         </>}
         <details><summary>수업 자료와 출처</summary><p>{session.lesson.source}</p><a href="https://www.gnu.org/software/coreutils/manual/html_node/Directory-listing.html">GNU Coreutils · 디렉터리 목록</a></details>
       </>}

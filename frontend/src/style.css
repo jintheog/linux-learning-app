@@ -265,3 +265,6 @@ input { border: 1px solid #777; }
 
 
 .terminal :focus-visible { outline-color: #eeeeee; }
+.vm-task { border-top: 1px solid #ccc; padding-top: 1.5rem; margin-top: 1.5rem; }
+.vm-task pre { background: #1e1e1e; color: #dedede; white-space: pre-wrap; overflow-wrap: anywhere; }
+.steps { flex-wrap: wrap; }
