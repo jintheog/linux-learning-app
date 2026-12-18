@@ -2,6 +2,16 @@
 
 Proposed first release for beginners studying the supplied CentOS course. A learner should be able to open a lesson, understand what a command does, practice it, get specific feedback, and resume after closing the browser.
 
+## Independent Linux operations as the learning outcome
+
+Train a beginner to own routine Linux server work within an assigned scope. Teach how to establish the current state, make a reversible change, verify the result from a client's perspective, and record evidence for the next operator. Include escalation when the cause, authority or impact exceeds that scope.
+
+Progress from Linux Essentials (shell, files, permissions and documentation) to Server Administration (accounts, packages, services, logs, storage and recovery) and Network Administration (addressing, DNS, SSH, firewall policy and service reachability). Use instructor emphasis to sequence lessons. Identify missing operational prerequisites as additional authored lessons with their own sources.
+
+Use [RHCSA EX200](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam) as a practical administration benchmark and [KAIT Linux Master Level 1](https://manager.ihd.or.kr/introducesubject1.do) to review coverage of system management and network services. Teach the supplied CentOS environment and identify version-dependent differences when adapting RHEL tasks.
+
+Assess transfer on real VMs. Begin with a worked example, then offer a new task with observable acceptance criteria and optional hints. For the final exercise, give a service ticket for an unfamiliar two-VM setup. The learner documents the symptom, restores an internal service, verifies it from the client and after a planned reboot, and demonstrates rollback on the lab VM. Keep simulated completion separate from self-verified VM evidence.
+
 ## Curriculum and first release
 
 Start with a guided path through Linux Essentials. The first playable lesson covers directories and files. Given a sample home directory, the learner uses pwd to identify their location, ls to discover directories, and cd to reach a named destination. Success depends on the final directory, so equivalent paths work. An unknown command gives a hint and leaves the practice state intact.

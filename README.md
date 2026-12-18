@@ -1,19 +1,9 @@
-# 리눅스 실습실
+﻿# 리눅스 실습실
 
-A local Korean Linux learning app. The first exercise starts in `/home/learner/dir1`. Find its sibling directory and reach it using the simulated terminal.
+이미 설치한 CentOS Stream 10 VM에서 첫 터미널 실습을 진행하는 한국어 교재입니다. 웹에서 예시를 읽고 VM에서 hostname, whoami, pwd를 실행한 뒤, 페이지에서 받은 first-terminal.sh로 자신의 결과를 확인합니다.
 
-## Run locally on Windows
+## Windows에서 열기
 
-Use Java 21, Node.js 22.12+ and MySQL. From the repository root, copy `.env.example` to `.env` and set a local database password. If using the included Docker database, run `docker compose up -d --wait mysql`. The named volume holds your progress across restarts. An existing MySQL installation can use the database and grant setup in the [backend guide](backend/README.md).
+frontend 폴더에서 최초 한 번 npm.cmd ci를 실행하고 npm.cmd run dev로 시작하세요. Vite가 표시하는 URL에서 교재와 셸 스크립트를 함께 제공합니다. 현재 수업은 데이터베이스 연결 없이 이용할 수 있습니다.
 
-1. In `backend`, run `.\gradlew.bat bootRun`.
-2. In a second PowerShell window, open `frontend` and run `npm.cmd ci`, then `npm.cmd run dev`.
-3. Open the local URL printed by Vite. It forwards API requests to Spring Boot. Reopening the lesson resumes the saved directory. Reset returns you to the starting directory and preserves earned completion.
-
-## Build
-
-Run `npm.cmd run build` in frontend, then `.\gradlew.bat test bootJar` in backend. When starting from backend with the production JAR, the app serves the built frontend from the adjacent frontend/dist folder.
-
-## Lesson selection
-
-The November 7 instructor notes list pwd, cd and ls. In recording seven, the instructor emphasizes relative and absolute paths at 13:13 and demonstrates sibling navigation at 25:43. The lesson uses a fixed starting directory so learners can predict what a relative path means. Listing permissions and advanced options are later topics. The behavior of directory listing and reporting the working directory was cross-checked on 2026-12-14 with the [GNU Coreutils manual](https://www.gnu.org/software/coreutils/manual/coreutils.html).
+Spring Boot로 제공할 때는 frontend에서 npm.cmd run build를 실행한 뒤 backend 폴더에서 서버를 시작합니다. 서버 설정은 [백엔드 안내](backend/README.md)를 참고하세요.
