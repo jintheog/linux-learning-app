@@ -1,11 +1,35 @@
-﻿import { createRoot } from 'react-dom/client';
+import { useSyncExternalStore } from 'react';
+import { createRoot } from 'react-dom/client';
 import { FirstTerminal } from './features/practice/FirstTerminal';
+import { FileCopy } from './features/practice/FileCopy';
+import { BackupTidy } from './features/practice/BackupTidy';
+import { FindHelp } from './features/practice/FindHelp';
+import { ServerInfo } from './features/practice/ServerInfo';
 import './style.css';
 
+const lessons = [
+  { id: 'first-terminal', title: '첫 터미널', Page: FirstTerminal },
+  { id: 'file-copy', title: '디렉터리와 파일 복사', Page: FileCopy },
+  { id: 'backup-tidy', title: '백업과 폴더 정리', Page: BackupTidy },
+  { id: 'find-help', title: '도움말 찾기', Page: FindHelp },
+  { id: 'server-info', title: '서버 정보 파악', Page: ServerInfo },
+];
+
+function subscribe(notify: () => void) {
+  window.addEventListener('hashchange', notify);
+  return () => window.removeEventListener('hashchange', notify);
+}
+
 function App() {
+  const hash = useSyncExternalStore(subscribe, () => location.hash.slice(1));
+  const current = lessons.find(lesson => lesson.id === hash) ?? lessons[0];
   return <>
     <header><strong>리눅스 실습실</strong><span>CentOS Stream 10</span></header>
-    <FirstTerminal />
+    <nav aria-label="학습 단원">
+      {lessons.map((lesson, index) =>
+        <a key={lesson.id} href={`#${lesson.id}`} aria-current={lesson === current ? 'page' : undefined}>{index + 1}. {lesson.title}</a>)}
+    </nav>
+    <current.Page />
   </>;
 }
 
