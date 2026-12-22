@@ -49,3 +49,6 @@ summary { cursor: pointer; }
 @media (max-width: 800px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
 }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: .8rem clamp(1rem, 3vw, 4rem); }
+nav a { font-weight: 400; text-decoration: none; }
+nav a[aria-current] { font-weight: 700; text-decoration: underline; }
