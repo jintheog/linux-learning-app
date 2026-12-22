@@ -4,6 +4,7 @@ import { FirstTerminal } from './features/practice/FirstTerminal';
 import { FileCopy } from './features/practice/FileCopy';
 import { BackupTidy } from './features/practice/BackupTidy';
 import { FindHelp } from './features/practice/FindHelp';
+import { ServerInfo } from './features/practice/ServerInfo';
 import './style.css';
 
 const lessons = [
@@ -11,6 +12,7 @@ const lessons = [
   { id: 'file-copy', title: '디렉터리와 파일 복사', Page: FileCopy },
   { id: 'backup-tidy', title: '백업과 폴더 정리', Page: BackupTidy },
   { id: 'find-help', title: '도움말 찾기', Page: FindHelp },
+  { id: 'server-info', title: '서버 정보 파악', Page: ServerInfo },
 ];
 
 function subscribe(notify: () => void) {
