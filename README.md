@@ -1,4 +1,4 @@
-﻿# 리눅스 실습실
+# 리눅스 실습실
 
 이미 설치한 CentOS Stream 10 VM에서 실습하는 한국어 교재입니다. 웹에서 개념과 예시를 읽고, 각 단원에서 받은 셸 스크립트로 VM에 실습 상황을 준비(setup)한 뒤 직접 작업하고 결과를 검사(check)합니다.
 
@@ -7,6 +7,7 @@
 | 1. 첫 터미널 | hostname, whoami, pwd | first-terminal.sh |
 | 2. 디렉터리와 파일 복사 | 상대 경로, ls, cd, cp | file-copy.sh |
 | 3. 백업과 폴더 정리 | mkdir, cp -p, mv, rm -i, ls -l | backup-tidy.sh |
+| 4. 도움말 찾기 | --help, man, man -k, man 5, less | find-help.sh |
 
 ## Windows에서 열기
 

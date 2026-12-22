@@ -52,3 +52,7 @@ summary { cursor: pointer; }
 nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: .8rem clamp(1rem, 3vw, 4rem); }
 nav a { font-weight: 400; text-decoration: none; }
 nav a[aria-current] { font-weight: 700; text-decoration: underline; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #ccc; padding: .35rem .8rem; text-align: left; }
+th { background: #eee; }
+kbd { border: 1px solid #999; border-bottom-width: 2px; border-radius: .25rem; padding: 0 .35rem; font-size: .9em; background: #fff; }

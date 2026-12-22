@@ -3,12 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { FirstTerminal } from './features/practice/FirstTerminal';
 import { FileCopy } from './features/practice/FileCopy';
 import { BackupTidy } from './features/practice/BackupTidy';
+import { FindHelp } from './features/practice/FindHelp';
 import './style.css';
 
 const lessons = [
   { id: 'first-terminal', title: '첫 터미널', Page: FirstTerminal },
   { id: 'file-copy', title: '디렉터리와 파일 복사', Page: FileCopy },
   { id: 'backup-tidy', title: '백업과 폴더 정리', Page: BackupTidy },
+  { id: 'find-help', title: '도움말 찾기', Page: FindHelp },
 ];
 
 function subscribe(notify: () => void) {
