@@ -17,7 +17,7 @@ ask() {
   fi
 }
 mistakes=0
-ask '지금 명령을 실행하는 컴퓨터의 호스트 이름은?' "$(hostname)" 'hostname의 출력을 확인하세요.'
+ask '지금 명령을 실행하는 컴퓨터의 호스트 이름은?' "$(uname -n)" 'hostname의 출력을 확인하세요.'
 ask '현재 사용자 이름은?' "$(whoami)" 'whoami의 출력을 확인하세요.'
 ask '현재 작업 디렉터리의 전체 경로는?' "$(pwd)" '같은 위치에서 pwd를 실행하고 /부터 적어 보세요.'
 if (( mistakes )); then
