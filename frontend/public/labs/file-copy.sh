@@ -17,7 +17,7 @@ case ${1:-} in
       printf '원본 확인: inbox에 report.txt가 남아 있어야 합니다.\n'
       exit 1
     fi
-    if [[ ! -f report.txt || -L report.txt || report.txt -ef ../inbox/report.txt ]] || ! cmp -s ../inbox/report.txt report.txt; then
+    if [[ ! -f report.txt || -L report.txt || report.txt -ef ../inbox/report.txt ]] || [[ $(sha256sum < ../inbox/report.txt) != $(sha256sum < report.txt) ]]; then
       printf '사본 확인: archive에 원본과 내용이 같은 별도의 report.txt를 만드세요.\n'
       exit 1
     fi
