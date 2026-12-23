@@ -8,6 +8,8 @@ import { ServerInfo } from './features/practice/ServerInfo';
 import { PermFix } from './features/practice/PermFix';
 import { TeamShare } from './features/practice/TeamShare';
 import { ViEdit } from './features/practice/ViEdit';
+import { LinkFix } from './features/practice/LinkFix';
+import { DiskFull } from './features/practice/DiskFull';
 import './style.css';
 
 const lessons = [
@@ -19,6 +21,8 @@ const lessons = [
   { id: 'perm-fix', title: '권한 읽고 고치기', Page: PermFix },
   { id: 'team-share', title: '사용자, 그룹, 소유자', Page: TeamShare },
   { id: 'vi-edit', title: 'vi로 설정 파일 고치기', Page: ViEdit },
+  { id: 'link-fix', title: '하드 링크와 심볼릭 링크', Page: LinkFix },
+  { id: 'disk-full', title: '장애 대응: 디스크 가득 참', Page: DiskFull },
 ];
 
 function subscribe(notify: () => void) {
