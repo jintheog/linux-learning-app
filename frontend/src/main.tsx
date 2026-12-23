@@ -10,6 +10,7 @@ import { TeamShare } from './features/practice/TeamShare';
 import { ViEdit } from './features/practice/ViEdit';
 import { LinkFix } from './features/practice/LinkFix';
 import { DiskFull } from './features/practice/DiskFull';
+import { LogSearch } from './features/practice/LogSearch';
 import './style.css';
 
 const lessons = [
@@ -23,6 +24,7 @@ const lessons = [
   { id: 'vi-edit', title: 'vi로 설정 파일 고치기', Page: ViEdit },
   { id: 'link-fix', title: '하드 링크와 심볼릭 링크', Page: LinkFix },
   { id: 'disk-full', title: '장애 대응: 디스크 가득 참', Page: DiskFull },
+  { id: 'log-search', title: '로그 분석: grep, 리다이렉션, 파이프', Page: LogSearch },
 ];
 
 function subscribe(notify: () => void) {
