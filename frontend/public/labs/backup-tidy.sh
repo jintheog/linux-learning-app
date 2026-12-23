@@ -17,6 +17,7 @@ case ${1:-} in
       exit 1
     fi
     problems=0
+    same_content() { [[ $(sha256sum < "$1") == $(sha256sum < "$2") ]]; }
     report() { printf '다시 확인: %s\n' "$1"; problems=$((problems + 1)); }
 
     [[ -f app.conf ]] || report 'app.conf 원본이 실습 폴더에 그대로 있어야 합니다.'
@@ -24,7 +25,7 @@ case ${1:-} in
       report 'backup 디렉터리를 만드세요.'
     elif [[ ! -f backup/app.conf.orig ]]; then
       report 'backup 안에 app.conf.orig라는 이름으로 사본을 만드세요.'
-    elif [[ -f app.conf ]] && ! cmp -s app.conf backup/app.conf.orig; then
+    elif [[ -f app.conf ]] && ! same_content app.conf backup/app.conf.orig; then
       report 'backup/app.conf.orig의 내용이 app.conf와 같아야 합니다.'
     elif [[ -f app.conf && $(stat -c %Y app.conf) != $(stat -c %Y backup/app.conf.orig) ]]; then
       report '사본의 수정 시각이 원본과 다릅니다. ls -l로 비교하고, 시각을 보존하는 복사 옵션을 찾아보세요.'
