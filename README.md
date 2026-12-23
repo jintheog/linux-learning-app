@@ -13,6 +13,7 @@
 | 7. 사용자, 그룹, 소유자 | id, sudo, groupadd, useradd, usermod -aG, chown | team-share.sh (sudo 필요, cleanup 포함) |
 | 8. vi로 설정 파일 고치기 | 모드, i·a·o, x, dd, u, /검색, :wq, :q! | vi-edit.sh |
 | 9. 하드 링크와 심볼릭 링크 | inode, ln, ln -s, ln -sfn, readlink, 깨진 링크 | link-fix.sh |
+| 10. 장애 대응: 디스크 가득 참 | df, du, sort, find -size -mtime, lsof +L1, 장애 기록 | disk-full.sh (sudo 필요, 실습용 디스크 이미지, cleanup 포함) |
 
 ## Windows에서 열기
 
