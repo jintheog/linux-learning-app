@@ -5,7 +5,6 @@ import { FileCopy } from './features/practice/FileCopy';
 import { BackupTidy } from './features/practice/BackupTidy';
 import { FindHelp } from './features/practice/FindHelp';
 import { ServerInfo } from './features/practice/ServerInfo';
-import { PermFix } from './features/practice/PermFix';
 import './style.css';
 
 const lessons = [
@@ -14,7 +13,6 @@ const lessons = [
   { id: 'backup-tidy', title: '백업과 폴더 정리', Page: BackupTidy },
   { id: 'find-help', title: '도움말 찾기', Page: FindHelp },
   { id: 'server-info', title: '서버 정보 파악', Page: ServerInfo },
-  { id: 'perm-fix', title: '권한 읽고 고치기', Page: PermFix },
 ];
 
 function subscribe(notify: () => void) {

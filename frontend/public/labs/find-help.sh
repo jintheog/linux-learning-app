@@ -38,8 +38,8 @@ case ${1:-} in
       'ls --help에서 수정 시각(modification time)으로 정렬하는 옵션을 찾아 ls -l과 함께 써 보세요.'
     ask '2. 이 폴더에서 크기가 가장 큰 파일의 이름은?' "$(ls -S log-*.txt | head -n 1)" \
       'ls --help에서 크기(size)로 정렬하는 옵션을 찾아보세요.'
-    ask '3. 파일시스템(file system)의 사용량과 남은 공간을 보여 주는 명령의 이름은?' 'df' \
-      "man -k 'file system space'로 설명에 그 낱말이 들어간 명령을 찾아보세요."
+    ask '3. 파일시스템의 남은 디스크 공간을 보여 주는 명령의 이름은?' 'df' \
+      "man -k 'disk space'로 설명에 disk space가 들어간 명령을 찾아보세요."
     shell=$(awk -F: -v user="$(id -un)" '$1 == user { print $7 }' /etc/passwd 2>/dev/null || true)
     if [[ -n $shell ]]; then
       ask "4. /etc/passwd에서 내 계정 줄의 마지막 필드(로그인 셸)는?" "$shell" \

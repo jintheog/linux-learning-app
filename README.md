@@ -9,7 +9,6 @@
 | 3. 백업과 폴더 정리 | mkdir, cp -p, mv, rm -i, ls -l | backup-tidy.sh |
 | 4. 도움말 찾기 | --help, man, man -k, man 5, less | find-help.sh |
 | 5. 서버 정보 파악 | os-release, uname -r, nproc, free, lsblk, df -h, hostnamectl | server-info.sh |
-| 6. 권한 읽고 고치기 | ls -l 권한, chmod 기호·숫자, 디렉터리 x, ./실행 | perm-fix.sh |
 
 ## Windows에서 열기
 

@@ -55,11 +55,11 @@ passwd (5)           - password file
           <li>스크립트가 출력한 <code>cd</code> 명령으로 실습 폴더에 들어가 <code>ls -l</code>을 실행하세요. 파일 네 개가 보입니다.</li>
           <li><code>ls --help</code>에서 <strong>수정 시각 순</strong>으로 정렬하는 옵션을 찾아, 가장 최근 파일이 맨 위에 오게 목록을 보세요.</li>
           <li>같은 방법으로 <strong>크기 순</strong>으로 정렬하는 옵션을 찾아 가장 큰 파일을 확인하세요.</li>
-          <li>명령 이름을 모른다고 가정하고, <code>man -k</code>로 <strong>파일시스템의 사용량과 남은 공간</strong>(file system space)을 보여 주는 명령을 찾으세요.</li>
+          <li>명령 이름을 모른다고 가정하고, <code>man -k</code>로 <strong>디스크 남은 공간</strong>(disk space)을 보여 주는 명령을 찾으세요.</li>
           <li><code>man 5 passwd</code>에서 <code>/etc/passwd</code> 한 줄의 필드 순서를 읽고, <code>less /etc/passwd</code>에서 내 계정 줄의 마지막 필드를 확인하세요.</li>
         </ol>
-        <details><summary>힌트 1단계 · 어떤 낱말을 찾을까</summary><p><code>ls --help | less</code>를 열고 <code>/sort</code>로 정렬 관련 줄을 찾으세요. 시각은 <em>time</em>, 크기는 <em>size</em>가 들어간 줄입니다. 검색어에 띄어쓰기가 있으면 <code>man -k 'file system space'</code>처럼 따옴표로 묶습니다.</p></details>
-        <details><summary>힌트 2단계 · 명령 예시</summary><pre><code>{'ls -lt\nls -lS\nman -k \'file system space\'\nman 5 passwd\nless /etc/passwd'}</code></pre><p><code>less</code>에서 <code>/</code> 뒤에 <code>whoami</code>로 확인한 내 계정 이름을 입력하면 내 줄로 이동합니다. 필드는 <code>:</code>로 나뉘어 있습니다.</p></details>
+        <details><summary>힌트 1단계 · 어떤 낱말을 찾을까</summary><p><code>ls --help | less</code>를 열고 <code>/sort</code>로 정렬 관련 줄을 찾으세요. 시각은 <em>time</em>, 크기는 <em>size</em>가 들어간 줄입니다. 디스크는 <code>man -k 'disk space'</code>처럼 띄어쓰기가 있으면 따옴표로 묶습니다.</p></details>
+        <details><summary>힌트 2단계 · 명령 예시</summary><pre><code>{'ls -lt\nls -lS\nman -k \'disk space\'\nman 5 passwd\nless /etc/passwd'}</code></pre><p><code>less</code>에서 <code>/</code> 뒤에 <code>whoami</code>로 확인한 내 계정 이름을 입력하면 내 줄로 이동합니다. 필드는 <code>:</code>로 나뉘어 있습니다.</p></details>
         <details><summary>man -k가 nothing appropriate라고 해요</summary><p>설명서 검색용 색인이 아직 만들어지지 않은 상태입니다. <code>sudo mandb</code>를 한 번 실행해 색인을 만든 뒤 다시 검색하세요. 관리자 암호를 묻는다면 내 계정 암호를 입력합니다.</p></details>
 
         <h2>결과 확인</h2>
