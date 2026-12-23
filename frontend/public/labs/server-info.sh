@@ -47,5 +47,5 @@ if (( mistakes )); then
 fi
 printf '\n완료: 이 서버의 기본 정보를 모두 확인했습니다. 인계 메모는 이런 모양이 됩니다.\n\n'
 printf '  호스트   %s\n  OS       %s\n  커널     %s\n  CPU      %s개\n  메모리   %s\n  디스크   %s개\n  루트(/)  %s (사용률 %s)\n' \
-  "$(hostname)" "$pretty" "$kernel" "$cpus" "$(free -h | awk '/^Mem:/ { print $2 }')" "$disks" "$root_source" \
+  "$(uname -n)" "$pretty" "$kernel" "$cpus" "$(free -h | awk '/^Mem:/ { print $2 }')" "$disks" "$root_source" \
   "$(df -h --output=pcent / | tail -n 1 | tr -d ' ')"
