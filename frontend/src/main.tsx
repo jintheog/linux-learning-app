@@ -6,6 +6,8 @@ import { BackupTidy } from './features/practice/BackupTidy';
 import { FindHelp } from './features/practice/FindHelp';
 import { ServerInfo } from './features/practice/ServerInfo';
 import { PermFix } from './features/practice/PermFix';
+import { TeamShare } from './features/practice/TeamShare';
+import { ViEdit } from './features/practice/ViEdit';
 import './style.css';
 
 const lessons = [
@@ -15,6 +17,8 @@ const lessons = [
   { id: 'find-help', title: '도움말 찾기', Page: FindHelp },
   { id: 'server-info', title: '서버 정보 파악', Page: ServerInfo },
   { id: 'perm-fix', title: '권한 읽고 고치기', Page: PermFix },
+  { id: 'team-share', title: '사용자, 그룹, 소유자', Page: TeamShare },
+  { id: 'vi-edit', title: 'vi로 설정 파일 고치기', Page: ViEdit },
 ];
 
 function subscribe(notify: () => void) {
