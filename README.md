@@ -10,6 +10,7 @@
 | 4. 도움말 찾기 | --help, man, man -k, man 5, less | find-help.sh |
 | 5. 서버 정보 파악 | os-release, uname -r, nproc, free, lsblk, df -h, hostnamectl | server-info.sh |
 | 6. 권한 읽고 고치기 | ls -l 권한, chmod 기호·숫자, 디렉터리 x, ./실행 | perm-fix.sh |
+| 7. 사용자, 그룹, 소유자 | id, sudo, groupadd, useradd, usermod -aG, chown | team-share.sh (sudo 필요, cleanup 포함) |
 
 ## Windows에서 열기
 
