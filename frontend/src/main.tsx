@@ -13,6 +13,7 @@ import { DiskFull } from './features/practice/DiskFull';
 import { LogSearch } from './features/practice/LogSearch';
 import { ServiceFix } from './features/practice/ServiceFix';
 import { NetworkOpen } from './features/practice/NetworkOpen';
+import { SshKey } from './features/practice/SshKey';
 import './style.css';
 
 const lessons = [
@@ -29,6 +30,7 @@ const lessons = [
   { id: 'log-search', title: '로그 분석: grep, 리다이렉션, 파이프', Page: LogSearch },
   { id: 'service-fix', title: '서비스 관리: systemctl, journalctl', Page: ServiceFix },
   { id: 'network-open', title: '네트워크와 방화벽: ip, ss, firewall-cmd', Page: NetworkOpen },
+  { id: 'ssh-key', title: 'SSH 키로 접속하기: ssh-keygen, sshd', Page: SshKey },
 ];
 
 function subscribe(notify: () => void) {
