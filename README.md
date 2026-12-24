@@ -15,6 +15,7 @@
 | 9. 하드 링크와 심볼릭 링크 | inode, ln, ln -s, ln -sfn, readlink, 깨진 링크 | link-fix.sh |
 | 10. 장애 대응: 디스크 가득 참 | df, du, sort, find -size -mtime, lsof +L1, 장애 기록 | disk-full.sh (sudo 필요, 실습용 디스크 이미지, cleanup 포함) |
 | 11. 로그 분석 | >, >>, 2>, 2>/dev/null, 파이프(\|), grep -c -v -i -E, cut, sort, uniq -c | log-search.sh |
+| 12. 서비스 관리 | systemctl status/start/restart/enable --now, is-active, is-enabled, journalctl -u -n -f | service-fix.sh (sudo 필요, cleanup 포함) |
 
 ## Windows에서 열기
 

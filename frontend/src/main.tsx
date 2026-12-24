@@ -11,6 +11,7 @@ import { ViEdit } from './features/practice/ViEdit';
 import { LinkFix } from './features/practice/LinkFix';
 import { DiskFull } from './features/practice/DiskFull';
 import { LogSearch } from './features/practice/LogSearch';
+import { ServiceFix } from './features/practice/ServiceFix';
 import './style.css';
 
 const lessons = [
@@ -25,6 +26,7 @@ const lessons = [
   { id: 'link-fix', title: '하드 링크와 심볼릭 링크', Page: LinkFix },
   { id: 'disk-full', title: '장애 대응: 디스크 가득 참', Page: DiskFull },
   { id: 'log-search', title: '로그 분석: grep, 리다이렉션, 파이프', Page: LogSearch },
+  { id: 'service-fix', title: '서비스 관리: systemctl, journalctl', Page: ServiceFix },
 ];
 
 function subscribe(notify: () => void) {
