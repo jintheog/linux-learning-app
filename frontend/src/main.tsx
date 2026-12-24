@@ -12,6 +12,7 @@ import { LinkFix } from './features/practice/LinkFix';
 import { DiskFull } from './features/practice/DiskFull';
 import { LogSearch } from './features/practice/LogSearch';
 import { ServiceFix } from './features/practice/ServiceFix';
+import { NetworkOpen } from './features/practice/NetworkOpen';
 import './style.css';
 
 const lessons = [
@@ -27,6 +28,7 @@ const lessons = [
   { id: 'disk-full', title: '장애 대응: 디스크 가득 참', Page: DiskFull },
   { id: 'log-search', title: '로그 분석: grep, 리다이렉션, 파이프', Page: LogSearch },
   { id: 'service-fix', title: '서비스 관리: systemctl, journalctl', Page: ServiceFix },
+  { id: 'network-open', title: '네트워크와 방화벽: ip, ss, firewall-cmd', Page: NetworkOpen },
 ];
 
 function subscribe(notify: () => void) {
