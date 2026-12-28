@@ -19,6 +19,7 @@
 | 13. 네트워크와 방화벽 | ip -br addr, ip route, resolv.conf, nmcli device status, ss -ltn, 127.0.0.1 vs 0.0.0.0, firewall-cmd runtime/permanent | network-open.sh (sudo 필요, cleanup 포함) |
 | 14. SSH 키 접속 | ssh-keygen, ssh-copy-id, authorized_keys 권한, ~/.ssh/config, sshd_config.d, Match User, sshd -t, reload | ssh-key.sh (sudo 필요, cleanup 포함) |
 | 15. 패키지 관리 | dnf search/info/install/remove/provides, repolist, /etc/yum.repos.d, rpm -q -ql -qc -qf, dnf history | package-install.sh (sudo와 인터넷 필요, cleanup 포함) |
+| 16. SELinux | getenforce, setenforce, ls -Z, ausearch -m AVC, semanage fcontext/port, restorecon, getsebool, setsebool -P | selinux-fix.sh (sudo와 인터넷 필요, cleanup 포함) |
 
 ## Windows에서 열기
 

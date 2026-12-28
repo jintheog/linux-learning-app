@@ -15,6 +15,7 @@ import { ServiceFix } from './features/practice/ServiceFix';
 import { NetworkOpen } from './features/practice/NetworkOpen';
 import { SshKey } from './features/practice/SshKey';
 import { PackageInstall } from './features/practice/PackageInstall';
+import { SelinuxFix } from './features/practice/SelinuxFix';
 import './style.css';
 
 const lessons = [
@@ -33,6 +34,7 @@ const lessons = [
   { id: 'network-open', title: '네트워크와 방화벽: ip, ss, firewall-cmd', Page: NetworkOpen },
   { id: 'ssh-key', title: 'SSH 키로 접속하기: ssh-keygen, sshd', Page: SshKey },
   { id: 'package-install', title: '패키지 관리: dnf, rpm', Page: PackageInstall },
+  { id: 'selinux-fix', title: 'SELinux: 라벨, 포트, boolean', Page: SelinuxFix },
 ];
 
 function subscribe(notify: () => void) {
