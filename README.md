@@ -22,6 +22,7 @@
 | 16. SELinux | getenforce, setenforce, ls -Z, ausearch -m AVC, semanage fcontext/port, restorecon, getsebool, setsebool -P | selinux-fix.sh (sudo와 인터넷 필요, cleanup 포함) |
 | 17. 디스크 추가와 마운트 | lsblk -f, fdisk, mkfs.xfs, mount, umount, findmnt --verify, /etc/fstab, UUID, nofail, mount -a | disk-mount.sh (sudo 필요, 실습용 디스크 이미지, cleanup 포함) |
 | 18. LVM으로 용량 늘리기 | pvs, vgs, lvs, pvcreate, vgcreate, vgextend, lvcreate, lvextend -r, xfs_growfs | lvm-grow.sh (sudo 필요, 실습용 디스크 이미지 2개, cleanup 포함) |
+| 19. 프로세스 관리 | top, uptime, ps aux, ps -ef, pgrep, kill, kill -9, pkill, renice, systemctl status PID, &, jobs | proc-tame.sh (sudo 필요, cleanup 포함) |
 
 ## Windows에서 열기
 
