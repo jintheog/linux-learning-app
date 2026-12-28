@@ -16,6 +16,7 @@ import { NetworkOpen } from './features/practice/NetworkOpen';
 import { SshKey } from './features/practice/SshKey';
 import { PackageInstall } from './features/practice/PackageInstall';
 import { SelinuxFix } from './features/practice/SelinuxFix';
+import { DiskMount } from './features/practice/DiskMount';
 import './style.css';
 
 const lessons = [
@@ -35,6 +36,7 @@ const lessons = [
   { id: 'ssh-key', title: 'SSH 키로 접속하기: ssh-keygen, sshd', Page: SshKey },
   { id: 'package-install', title: '패키지 관리: dnf, rpm', Page: PackageInstall },
   { id: 'selinux-fix', title: 'SELinux: 라벨, 포트, boolean', Page: SelinuxFix },
+  { id: 'disk-mount', title: '디스크 추가: fdisk, mount, fstab', Page: DiskMount },
 ];
 
 function subscribe(notify: () => void) {
