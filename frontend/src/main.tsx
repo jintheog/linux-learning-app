@@ -14,6 +14,7 @@ import { LogSearch } from './features/practice/LogSearch';
 import { ServiceFix } from './features/practice/ServiceFix';
 import { NetworkOpen } from './features/practice/NetworkOpen';
 import { SshKey } from './features/practice/SshKey';
+import { PackageInstall } from './features/practice/PackageInstall';
 import './style.css';
 
 const lessons = [
@@ -31,6 +32,7 @@ const lessons = [
   { id: 'service-fix', title: '서비스 관리: systemctl, journalctl', Page: ServiceFix },
   { id: 'network-open', title: '네트워크와 방화벽: ip, ss, firewall-cmd', Page: NetworkOpen },
   { id: 'ssh-key', title: 'SSH 키로 접속하기: ssh-keygen, sshd', Page: SshKey },
+  { id: 'package-install', title: '패키지 관리: dnf, rpm', Page: PackageInstall },
 ];
 
 function subscribe(notify: () => void) {
