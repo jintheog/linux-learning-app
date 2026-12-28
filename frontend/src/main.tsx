@@ -19,6 +19,7 @@ import { SelinuxFix } from './features/practice/SelinuxFix';
 import { DiskMount } from './features/practice/DiskMount';
 import { LvmGrow } from './features/practice/LvmGrow';
 import { ProcTame } from './features/practice/ProcTame';
+import { TarBackup } from './features/practice/TarBackup';
 import './style.css';
 
 const lessons = [
@@ -41,6 +42,7 @@ const lessons = [
   { id: 'disk-mount', title: '디스크 추가: fdisk, mount, fstab', Page: DiskMount },
   { id: 'lvm-grow', title: 'LVM: 용량 늘리기', Page: LvmGrow },
   { id: 'proc-tame', title: '프로세스 관리: ps, top, kill', Page: ProcTame },
+  { id: 'tar-backup', title: '백업과 복원: tar', Page: TarBackup },
 ];
 
 function subscribe(notify: () => void) {
