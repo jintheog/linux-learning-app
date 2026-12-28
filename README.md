@@ -21,6 +21,7 @@
 | 15. 패키지 관리 | dnf search/info/install/remove/provides, repolist, /etc/yum.repos.d, rpm -q -ql -qc -qf, dnf history | package-install.sh (sudo와 인터넷 필요, cleanup 포함) |
 | 16. SELinux | getenforce, setenforce, ls -Z, ausearch -m AVC, semanage fcontext/port, restorecon, getsebool, setsebool -P | selinux-fix.sh (sudo와 인터넷 필요, cleanup 포함) |
 | 17. 디스크 추가와 마운트 | lsblk -f, fdisk, mkfs.xfs, mount, umount, findmnt --verify, /etc/fstab, UUID, nofail, mount -a | disk-mount.sh (sudo 필요, 실습용 디스크 이미지, cleanup 포함) |
+| 18. LVM으로 용량 늘리기 | pvs, vgs, lvs, pvcreate, vgcreate, vgextend, lvcreate, lvextend -r, xfs_growfs | lvm-grow.sh (sudo 필요, 실습용 디스크 이미지 2개, cleanup 포함) |
 
 ## Windows에서 열기
 
