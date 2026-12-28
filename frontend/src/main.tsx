@@ -17,6 +17,7 @@ import { SshKey } from './features/practice/SshKey';
 import { PackageInstall } from './features/practice/PackageInstall';
 import { SelinuxFix } from './features/practice/SelinuxFix';
 import { DiskMount } from './features/practice/DiskMount';
+import { LvmGrow } from './features/practice/LvmGrow';
 import './style.css';
 
 const lessons = [
@@ -37,6 +38,7 @@ const lessons = [
   { id: 'package-install', title: '패키지 관리: dnf, rpm', Page: PackageInstall },
   { id: 'selinux-fix', title: 'SELinux: 라벨, 포트, boolean', Page: SelinuxFix },
   { id: 'disk-mount', title: '디스크 추가: fdisk, mount, fstab', Page: DiskMount },
+  { id: 'lvm-grow', title: 'LVM: 용량 늘리기', Page: LvmGrow },
 ];
 
 function subscribe(notify: () => void) {
