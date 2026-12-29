@@ -24,6 +24,7 @@
 | 18. LVM으로 용량 늘리기 | pvs, vgs, lvs, pvcreate, vgcreate, vgextend, lvcreate, lvextend -r, xfs_growfs | lvm-grow.sh (sudo 필요, 실습용 디스크 이미지 2개, cleanup 포함) |
 | 19. 프로세스 관리 | top, uptime, ps aux, ps -ef, pgrep, kill, kill -9, pkill, renice, systemctl status PID, &, jobs | proc-tame.sh (sudo 필요, cleanup 포함) |
 | 20. 백업과 복원 | tar -czf -tzf -xzf, -C, --exclude, gzip, sha256sum -c, diff, cp -p, scp, rsync | tar-backup.sh |
+| 21. 예약 작업 | crontab -e -l, /etc/cron.d, journalctl -u crond, PATH, systemd timer, OnCalendar, Persistent, systemd-analyze calendar, list-timers | cron-timer.sh (sudo 필요, cleanup 포함) |
 
 ## Windows에서 열기
 

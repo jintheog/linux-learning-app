@@ -20,6 +20,7 @@ import { DiskMount } from './features/practice/DiskMount';
 import { LvmGrow } from './features/practice/LvmGrow';
 import { ProcTame } from './features/practice/ProcTame';
 import { TarBackup } from './features/practice/TarBackup';
+import { CronTimer } from './features/practice/CronTimer';
 import './style.css';
 
 const lessons = [
@@ -43,6 +44,7 @@ const lessons = [
   { id: 'lvm-grow', title: 'LVM: 용량 늘리기', Page: LvmGrow },
   { id: 'proc-tame', title: '프로세스 관리: ps, top, kill', Page: ProcTame },
   { id: 'tar-backup', title: '백업과 복원: tar', Page: TarBackup },
+  { id: 'cron-timer', title: '예약 작업: cron, systemd timer', Page: CronTimer },
 ];
 
 function subscribe(notify: () => void) {
