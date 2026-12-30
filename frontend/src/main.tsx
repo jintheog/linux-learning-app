@@ -23,6 +23,7 @@ import { TarBackup } from './features/practice/TarBackup';
 import { CronTimer } from './features/practice/CronTimer';
 import { ShellScript } from './features/practice/ShellScript';
 import { BootRescue } from './features/practice/BootRescue';
+import { NfsShare } from './features/practice/NfsShare';
 import './style.css';
 
 const lessons = [
@@ -49,6 +50,7 @@ const lessons = [
   { id: 'cron-timer', title: '예약 작업: cron, systemd timer', Page: CronTimer },
   { id: 'shell-script', title: '셸 스크립트 기초', Page: ShellScript },
   { id: 'boot-rescue', title: '부팅 문제 복구: GRUB, rd.break', Page: BootRescue },
+  { id: 'nfs-share', title: '네트워크 저장소: NFS, autofs', Page: NfsShare },
 ];
 
 function subscribe(notify: () => void) {
