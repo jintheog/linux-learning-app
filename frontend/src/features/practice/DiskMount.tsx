@@ -83,7 +83,7 @@ loop17
           ['sudo mount -a'],
         ]}/>
         <p><code>nofail</code>을 넣으면 UUID가 틀려도 <code>mount -a</code>는 <strong>오류 없이 조용히 넘어갑니다</strong>. 그래서 <code>findmnt --verify</code>에 <code>[E]</code>가 없는지, 마지막 줄에서 실제로 연결됐는지를 꼭 확인해야 합니다. 이미 마운트된 것은 건너뛰므로, 직접 <code>mount</code>했다면 먼저 <code>umount</code>해야 fstab 줄이 제대로 시험됩니다.</p>
-        <details><summary>이미 부팅이 막혔다면?</summary><p>화면에 <code>emergency mode</code>가 나오면 root 암호를 넣고 들어갑니다. <code>mount -o remount,rw /</code>를 실행한 뒤 <code>vi /etc/fstab</code>에서 문제의 줄 앞에 <code>#</code>을 붙이고 <code>reboot</code>하세요. 데이터가 지워진 것은 아니니 당황하지 않아도 됩니다. root 디스크가 아닌 추가 디스크에 <code>nofail</code>을 넣는 이유가 이것입니다.</p></details>
+        <details><summary>이미 부팅이 막혔다면?</summary><p>화면에 <code>emergency mode</code>가 나오면 root 암호를 넣고 들어갑니다. root 계정이 잠겨 있다고 나오면 23단원의 방법을 쓰세요. <code>mount -o remount,rw /</code>를 실행한 뒤 <code>vi /etc/fstab</code>에서 문제의 줄 앞에 <code>#</code>을 붙이고 <code>reboot</code>하세요. 데이터가 지워진 것은 아니니 당황하지 않아도 됩니다. root 디스크가 아닌 추가 디스크에 <code>nofail</code>을 넣는 이유가 이것입니다.</p></details>
       </section>
 
       <section aria-labelledby="task">
