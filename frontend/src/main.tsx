@@ -21,6 +21,8 @@ import { LvmGrow } from './features/practice/LvmGrow';
 import { ProcTame } from './features/practice/ProcTame';
 import { TarBackup } from './features/practice/TarBackup';
 import { CronTimer } from './features/practice/CronTimer';
+import { ShellScript } from './features/practice/ShellScript';
+import { BootRescue } from './features/practice/BootRescue';
 import './style.css';
 
 const lessons = [
@@ -45,6 +47,8 @@ const lessons = [
   { id: 'proc-tame', title: '프로세스 관리: ps, top, kill', Page: ProcTame },
   { id: 'tar-backup', title: '백업과 복원: tar', Page: TarBackup },
   { id: 'cron-timer', title: '예약 작업: cron, systemd timer', Page: CronTimer },
+  { id: 'shell-script', title: '셸 스크립트 기초', Page: ShellScript },
+  { id: 'boot-rescue', title: '부팅 문제 복구: GRUB, rd.break', Page: BootRescue },
 ];
 
 function subscribe(notify: () => void) {
