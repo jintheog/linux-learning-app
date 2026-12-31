@@ -27,6 +27,7 @@
 | 21. 예약 작업 | crontab -e -l, /etc/cron.d, journalctl -u crond, PATH, systemd timer, OnCalendar, Persistent, systemd-analyze calendar, list-timers | cron-timer.sh (sudo 필요, cleanup 포함) |
 | 22. 셸 스크립트 기초 | #!/bin/bash, 변수와 따옴표, $(명령), $?, exit, if [ ], for, $1 $# "$@", bash -n, bash -x | shell-script.sh |
 | 23. 부팅 문제 복구 | 부팅 순서, target, emergency mode, GRUB 편집, rd.break, chroot, passwd root, /.autorelabel | boot-rescue.sh (sudo와 VM 스냅샷, VM 콘솔 필요, cleanup 포함) |
+| 24. 네트워크 저장소 | showmount -e, mount -t nfs, /etc/exports, exportfs -ra, root_squash, fstab _netdev, autofs | nfs-share.sh (sudo 필요, 패키지가 없으면 인터넷 필요, cleanup 포함) |
 
 ## Windows에서 열기
 
